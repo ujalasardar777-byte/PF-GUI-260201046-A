@@ -1,11 +1,9 @@
 #include "raylib.h"
 #include <string>
 using namespace std;
-
-const int SIZE = 24;        // grid 24x24
-const int COLORS = 11;      // color codes 0 to 10
-const int CELL = 20;        // size of one cell in pixels
-
+const int SIZE = 24;        
+const int COLORS = 11;      
+const int CELL = 20;        
 int art[SIZE][SIZE] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     { 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0},
@@ -32,11 +30,8 @@ int art[SIZE][SIZE] = {
     { 7, 7, 7,10, 7, 7, 7, 7, 7, 7, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7,10, 7, 7, 7},
     { 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7}
 };
-
 string colorNames[COLORS] = {"Night Sky", "Purple Dusk", "Pink Cloud", "Orange Glow",
     "Golden Sun", "Snow White", "Mountain", "Meadow", "Lake Blue", "Pine Tree", "Tree Trunk"};
-
-// switch based color mapper
 Color getColor(int code)
 {
     switch (code)
@@ -55,8 +50,6 @@ Color getColor(int code)
         default: return BLACK;
     }
 }
-
-// draws one bordered box
 void drawBox(int x, int y, int w, int h)
 {
     DrawRectangle(x, y, w, h, {26, 34, 58, 255});
@@ -67,40 +60,29 @@ int main()
 {
     string title = "SUNSET IN THE MOUNTAINS";
     string theme = "Theme: Nature Pixel Gallery (24x24)";
-    string studentName = "Ujala";        // change
-    string rollNo = "260201046";          // change
-    string section = "A";         // change
+    string studentName = "Ujala";        
+    string rollNo = "260201046";          
+    string section = "A";        
     string cardLabel = "Card #01";
-
-    // count every color by scanning the 2D array
     int counts[COLORS] = {0};
     for (int r = 0; r < SIZE; r++)
         for (int c = 0; c < SIZE; c++)
             counts[art[r][c]]++;
-
     int totalCells = SIZE * SIZE;
-    int artPixels = totalCells - counts[0];  // all except background
+    int artPixels = totalCells - counts[0];  
     int colorsUsed = 0;
     for (int i = 0; i < COLORS; i++)
         if (counts[i] > 0) colorsUsed++;
-
     InitWindow(900, 710, "Pixel Art Gallery Card");
     SetTargetFPS(60);
-
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground({14, 18, 34, 255});
-
-        // Box 1: outer frame
         DrawRectangleLines(15, 15, 870, 680, {110, 130, 170, 255});
-
-        // Box 2: header
         drawBox(30, 30, 840, 80);
         DrawText(title.c_str(), 50, 44, 32, RAYWHITE);
         DrawText(theme.c_str(), 50, 82, 18, SKYBLUE);
-
-        // Box 3: pixel art canvas
         drawBox(30, 125, 520, 500);
         for (int r = 0; r < SIZE; r++)
         {
@@ -112,8 +94,6 @@ int main()
                 DrawRectangleLines(x, y, CELL, CELL, Fade(BLACK, 0.3f));
             }
         }
-
-        // Box 4: color legend and stats
         drawBox(565, 125, 305, 500);
         DrawText("COLOR LEGEND", 585, 140, 20, RAYWHITE);
         for (int i = 0; i < COLORS; i++)
@@ -133,8 +113,6 @@ int main()
         DrawText(s1.c_str(), 585, 550, 18, LIGHTGRAY);
         DrawText(s2.c_str(), 585, 574, 18, LIGHTGRAY);
         DrawText(s3.c_str(), 585, 598, 18, LIGHTGRAY);
-
-        // Box 5: footer
         drawBox(30, 640, 840, 40);
         string info = "Student: " + studentName + "  |  Roll No: " + rollNo + "  |  Section: " + section;
         DrawText(info.c_str(), 45, 651, 18, RAYWHITE);
