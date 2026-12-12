@@ -30,6 +30,7 @@ int art[SIZE][SIZE] = {
     { 7, 7, 7,10, 7, 7, 7, 7, 7, 7, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7,10, 7, 7, 7},
     { 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7}
 };
+
 string colorNames[COLORS] = {"Night Sky", "Purple Dusk", "Pink Cloud", "Orange Glow",
     "Golden Sun", "Snow White", "Mountain", "Meadow", "Lake Blue", "Pine Tree", "Tree Trunk"};
 Color getColor(int code)
@@ -55,26 +56,28 @@ void drawBox(int x, int y, int w, int h)
     DrawRectangle(x, y, w, h, {26, 34, 58, 255});
     DrawRectangleLines(x, y, w, h, {110, 130, 170, 255});
 }
-
 int main()
 {
     string title = "SUNSET IN THE MOUNTAINS";
     string theme = "Theme: Nature Pixel Gallery (24x24)";
     string studentName = "Ujala";        
     string rollNo = "260201046";          
-    string section = "A";        
+    string section = "A";         
     string cardLabel = "Card #01";
     int counts[COLORS] = {0};
     for (int r = 0; r < SIZE; r++)
         for (int c = 0; c < SIZE; c++)
             counts[art[r][c]]++;
+
     int totalCells = SIZE * SIZE;
     int artPixels = totalCells - counts[0];  
     int colorsUsed = 0;
     for (int i = 0; i < COLORS; i++)
         if (counts[i] > 0) colorsUsed++;
+
     InitWindow(900, 710, "Pixel Art Gallery Card");
     SetTargetFPS(60);
+
     while (!WindowShouldClose())
     {
         BeginDrawing();
