@@ -1,4 +1,4 @@
-# Pixel Art Gallery Card 🌄
+# Pixel Art Gallery Card 
 
 A C++ GUI program made with **Raylib** that displays an original 24x24 pixel artwork, **"Sunset in the Mountains"**, as a gallery card.
 
